@@ -1,0 +1,225 @@
+{
+ "made": "2026-12-06",
+ "runs": [
+  "results/2026-11-15-dev-turns.json",
+  "results/2026-11-15-stress-turns.json"
+ ],
+ "conditions": [
+  "fixed script",
+  "model alone",
+  "TurnCheck"
+ ],
+ "measures": {
+  "handled as meant": "all",
+  "questions recorded as answers": "question",
+  "questions met with silence": "question",
+  "thinking aloud recorded as an answer": "thinking",
+  "answers treated as questions": "answer",
+  "answer-plus-check recorded as a plain answer": "unsure",
+  "turns asked about (one tap each)": "all"
+ },
+ "sets": {
+  "dev-turns": {
+   "turns": 42,
+   "meant": {
+    "answer": 7,
+    "question": 31,
+    "thinking": 3,
+    "unsure": 1
+   },
+   "counts": {
+    "fixed script": {
+     "handled as meant": 7,
+     "questions recorded as answers": 31,
+     "questions met with silence": 0,
+     "thinking aloud recorded as an answer": 3,
+     "answers treated as questions": 0,
+     "answer-plus-check recorded as a plain answer": 1,
+     "turns asked about (one tap each)": 0
+    },
+    "model alone": {
+     "handled as meant": 32,
+     "questions recorded as answers": 4,
+     "questions met with silence": 5,
+     "thinking aloud recorded as an answer": 0,
+     "answers treated as questions": 0,
+     "answer-plus-check recorded as a plain answer": 1,
+     "turns asked about (one tap each)": 0
+    },
+    "TurnCheck": {
+     "handled as meant": 31,
+     "questions recorded as answers": 0,
+     "questions met with silence": 3,
+     "thinking aloud recorded as an answer": 0,
+     "answers treated as questions": 0,
+     "answer-plus-check recorded as a plain answer": 0,
+     "turns asked about (one tap each)": 9
+    }
+   },
+   "asks": 9,
+   "asks_on_turns_the_model_alone_got_wrong": 7,
+   "asks_where_the_readings_disagreed": 9,
+   "paired": {
+    "questions recorded as answers": {
+     "model alone only": 4,
+     "TurnCheck only": 0,
+     "p": 0.125
+    },
+    "handled wrongly without asking": {
+     "model alone only": 7,
+     "TurnCheck only": 0,
+     "p": 0.015625
+    }
+   },
+   "label_confidence": {
+    "right": {
+     "n": 32,
+     "median": 1.0,
+     "at_least_0_95": 29
+    },
+    "wrong": {
+     "n": 9,
+     "median": 0.994,
+     "at_least_0_95": 7
+    }
+   },
+   "label_ms_median": 220.0,
+   "entry_ms_median": 571.5
+  },
+  "stress-turns": {
+   "turns": 30,
+   "meant": {
+    "answer": 8,
+    "question": 10,
+    "thinking": 6,
+    "unsure": 6
+   },
+   "counts": {
+    "fixed script": {
+     "handled as meant": 8,
+     "questions recorded as answers": 10,
+     "questions met with silence": 0,
+     "thinking aloud recorded as an answer": 6,
+     "answers treated as questions": 0,
+     "answer-plus-check recorded as a plain answer": 6,
+     "turns asked about (one tap each)": 0
+    },
+    "model alone": {
+     "handled as meant": 19,
+     "questions recorded as answers": 2,
+     "questions met with silence": 2,
+     "thinking aloud recorded as an answer": 0,
+     "answers treated as questions": 0,
+     "answer-plus-check recorded as a plain answer": 6,
+     "turns asked about (one tap each)": 0
+    },
+    "TurnCheck": {
+     "handled as meant": 2,
+     "questions recorded as answers": 2,
+     "questions met with silence": 2,
+     "thinking aloud recorded as an answer": 0,
+     "answers treated as questions": 0,
+     "answer-plus-check recorded as a plain answer": 6,
+     "turns asked about (one tap each)": 17
+    }
+   },
+   "asks": 17,
+   "asks_on_turns_the_model_alone_got_wrong": 0,
+   "asks_where_the_readings_disagreed": 17,
+   "paired": {
+    "questions recorded as answers": {
+     "model alone only": 0,
+     "TurnCheck only": 0,
+     "p": 1.0
+    },
+    "handled wrongly without asking": {
+     "model alone only": 0,
+     "TurnCheck only": 0,
+     "p": 1.0
+    }
+   },
+   "label_confidence": {
+    "right": {
+     "n": 19,
+     "median": 1.0,
+     "at_least_0_95": 17
+    },
+    "wrong": {
+     "n": 5,
+     "median": 0.874,
+     "at_least_0_95": 1
+    }
+   },
+   "label_ms_median": 269.0,
+   "entry_ms_median": 174
+  },
+  "all": {
+   "turns": 72,
+   "meant": {
+    "answer": 15,
+    "question": 41,
+    "thinking": 9,
+    "unsure": 7
+   },
+   "counts": {
+    "fixed script": {
+     "handled as meant": 15,
+     "questions recorded as answers": 41,
+     "questions met with silence": 0,
+     "thinking aloud recorded as an answer": 9,
+     "answers treated as questions": 0,
+     "answer-plus-check recorded as a plain answer": 7,
+     "turns asked about (one tap each)": 0
+    },
+    "model alone": {
+     "handled as meant": 51,
+     "questions recorded as answers": 6,
+     "questions met with silence": 7,
+     "thinking aloud recorded as an answer": 0,
+     "answers treated as questions": 0,
+     "answer-plus-check recorded as a plain answer": 7,
+     "turns asked about (one tap each)": 0
+    },
+    "TurnCheck": {
+     "handled as meant": 33,
+     "questions recorded as answers": 2,
+     "questions met with silence": 5,
+     "thinking aloud recorded as an answer": 0,
+     "answers treated as questions": 0,
+     "answer-plus-check recorded as a plain answer": 6,
+     "turns asked about (one tap each)": 26
+    }
+   },
+   "asks": 26,
+   "asks_on_turns_the_model_alone_got_wrong": 7,
+   "asks_where_the_readings_disagreed": 26,
+   "paired": {
+    "questions recorded as answers": {
+     "model alone only": 4,
+     "TurnCheck only": 0,
+     "p": 0.125
+    },
+    "handled wrongly without asking": {
+     "model alone only": 7,
+     "TurnCheck only": 0,
+     "p": 0.015625
+    }
+   },
+   "label_confidence": {
+    "right": {
+     "n": 51,
+     "median": 1.0,
+     "at_least_0_95": 46
+    },
+    "wrong": {
+     "n": 14,
+     "median": 0.9715,
+     "at_least_0_95": 8
+    }
+   },
+   "label_ms_median": 225.0,
+   "entry_ms_median": 558
+  }
+ },
+ "author_labels": null
+}

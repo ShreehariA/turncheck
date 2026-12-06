@@ -1,0 +1,64 @@
+Three ways to handle the same turns · 2026-12-06 01:56
+Worked out from what these runs logged; the model was not called again:
+  results/2026-11-15-dev-turns.json
+  results/2026-11-15-stress-turns.json
+Every turn was written by the AI assistant and typed, so this shows how each way handles these turns,
+not how real candidates would fare.
+
+  fixed script   every turn is recorded as an answer
+  model alone    the model's label decides: answer is recorded, question gets a sheet reply,
+                 unfinished waits; it never asks
+  TurnCheck      the frozen rule (tag frozen-v1): what the run actually did
+
+dev-turns: 42 turns (31 questions, 7 answers, 3 thinking aloud, 1 answer-plus-check)
+                                                         fixed script    model alone      TurnCheck
+  handled as meant (of 42)                                          7             32             31
+  questions recorded as answers (of 31)                            31              4              0
+  questions met with silence (of 31)                                0              5              3
+  thinking aloud recorded as an answer (of 3)                       3              0              0
+  answers treated as questions (of 7)                               0              0              0
+  answer-plus-check recorded as a plain answer (of 1)               1              1              0
+  turns asked about (one tap each) (of 42)                          0              0              9
+  Of TurnCheck's 9 asks, 7 were on turns the model alone would have got wrong; 2 were on turns it would have got right.
+  Time per reading in the run: label call median 0.22s; the 20 turns TurnCheck read as a question also needed a sheet-entry call, median 0.57s.
+  Check: TurnCheck's 'handled as meant' matches results/2026-11-15-dev-turns.txt.
+  Turn by turn, model alone against TurnCheck (exact McNemar test, two-sided):
+    questions recorded as answers: by the model alone only 4, by TurnCheck only 0; p = 0.125
+    handled wrongly without asking: by the model alone only 7, by TurnCheck only 0; p = 0.016
+  The model's probability for its own label (answer-plus-check turns left out): median 1.00 on the 32 labels it got right, 0.99 on the 9 it got wrong (0.95 or higher on 7 of those).
+  TurnCheck's two readings disagreed on 9 of its 9 asks.
+
+stress-turns: 30 turns (10 questions, 8 answers, 6 thinking aloud, 6 answer-plus-check)
+                                                         fixed script    model alone      TurnCheck
+  handled as meant (of 30)                                          8             19              2
+  questions recorded as answers (of 10)                            10              2              2
+  questions met with silence (of 10)                                0              2              2
+  thinking aloud recorded as an answer (of 6)                       6              0              0
+  answers treated as questions (of 8)                               0              0              0
+  answer-plus-check recorded as a plain answer (of 6)               6              6              6
+  turns asked about (one tap each) (of 30)                          0              0             17
+  Of TurnCheck's 17 asks, 0 were on turns the model alone would have got wrong; 17 were on turns it would have got right.
+  Time per reading in the run: label call median 0.27s; the 1 turn TurnCheck read as a question also needed a sheet-entry call, median 0.17s.
+  Check: TurnCheck's 'handled as meant' matches results/2026-11-15-stress-turns.txt.
+  Turn by turn, model alone against TurnCheck (exact McNemar test, two-sided):
+    questions recorded as answers: by the model alone only 0, by TurnCheck only 0; p = 1.000
+    handled wrongly without asking: by the model alone only 0, by TurnCheck only 0; p = 1.000
+  The model's probability for its own label (answer-plus-check turns left out): median 1.00 on the 19 labels it got right, 0.87 on the 5 it got wrong (0.95 or higher on 1 of those).
+  TurnCheck's two readings disagreed on 17 of its 17 asks.
+
+all: 72 turns (41 questions, 15 answers, 9 thinking aloud, 7 answer-plus-check)
+                                                         fixed script    model alone      TurnCheck
+  handled as meant (of 72)                                         15             51             33
+  questions recorded as answers (of 41)                            41              6              2
+  questions met with silence (of 41)                                0              7              5
+  thinking aloud recorded as an answer (of 9)                       9              0              0
+  answers treated as questions (of 15)                              0              0              0
+  answer-plus-check recorded as a plain answer (of 7)               7              7              6
+  turns asked about (one tap each) (of 72)                          0              0             26
+  Of TurnCheck's 26 asks, 7 were on turns the model alone would have got wrong; 19 were on turns it would have got right.
+  Time per reading in the run: label call median 0.23s; the 21 turns TurnCheck read as a question also needed a sheet-entry call, median 0.56s.
+  Turn by turn, model alone against TurnCheck (exact McNemar test, two-sided):
+    questions recorded as answers: by the model alone only 4, by TurnCheck only 0; p = 0.125
+    handled wrongly without asking: by the model alone only 7, by TurnCheck only 0; p = 0.016
+  The model's probability for its own label (answer-plus-check turns left out): median 1.00 on the 51 labels it got right, 0.97 on the 14 it got wrong (0.95 or higher on 8 of those).
+  TurnCheck's two readings disagreed on 26 of its 26 asks.

@@ -6,7 +6,7 @@ TurnCheck is a prototype interviewer that works out what each turn was before it
 
 Coursework for Intelligent Interactive Systems, University of Birmingham. The version submitted for Assignment 2 is the tag [`a2-submission`](https://github.com/ShreehariA/turncheck/tree/a2-submission).
 
-*README prose: about 1,510 words, not counting code, commands and commit ids.*
+*README prose: about 2,040 words, not counting code, commands and commit ids.*
 
 <p>
   <img src="docs/screenshots/1b-question.png" width="230" alt="A question about dbt is read as a question, answered from the sheet and not recorded">
@@ -35,7 +35,7 @@ The model only ever picks a label or the id of a prepared reply, so it never wri
 - **Working** on my laptop: everything above, the record at the end, and a replay tool that runs scripted turns, or a whole scripted interview, through the same code.
 - **Simulated:** speech. Turns are typed, and question marks are removed, because a speech transcript may not have them.
 - **Not done:** a test on turns written by someone who hasn't seen TurnCheck's prompts and rules; every test turn so far was written by the AI. Two failures found by the stress turns (turns written to break it) are not fixed: a question worded as a statement can be recorded as an answer, and an answer with a check on the end ("…, does that make sense") loses the check. A reading can be corrected only until the next turn. One role, five questions, one interview at a time.
-- **Planned:** speech in and out, a view for the assessor, and a comparison with a fixed script and with an "ask" button (Phase 3).
+- **Planned:** speech in and out, a view for the assessor, and a pilot with real candidates comparing TurnCheck with an "ask" button. The comparison with a fixed script and with the model alone has been run on the saved turns (see [Evaluation](#evaluation-assignment-3)).
 
 ## Technology stack
 
@@ -63,6 +63,7 @@ To step through the saved interview with no model, keep `app.py` running and ope
 ```bash
 python3 -m unittest discover tests                    # all the tests; no model needed
 python3 replay/replay.py turns replay/dev-turns.tsv   # needs Ollama; writes new files to results/
+python3 replay/replay.py compare results/2026-11-15-dev-turns.json results/2026-11-15-stress-turns.json   # no model needed
 ```
 
 Without running anything: the screens are in `docs/screenshots/`, every replayed turn is one line in `results/*.txt`, and `results/traces/storyboard-interview.json` is a whole interview with every model call.
@@ -104,14 +105,37 @@ Without running anything: the screens are in `docs/screenshots/`, every replayed
 
 **Results.** Dev turns (42, written while building): 31 handled as meant, 8 asked about, 3 questions read as thinking aloud, none recorded as an answer. Stress turns (30): 2 handled as meant and 17 asked about; 2 of 10 questions worded as statements were recorded as answers, and all 6 answers with a check on the end lost the check. The AI wrote both sets, so neither measures accuracy.
 
+## Evaluation (Assignment 3)
+
+**Question:** does reading each turn stop questions being recorded as answers, compared with a fixed script and with the model alone, and what does it cost the candidate?
+
+**Method:** the 72 typed turns from the two saved runs (42 dev turns and 30 stress turns, all written by the AI) were handled three ways: a fixed script that records every turn, the model's label alone, and TurnCheck. Each way is worked out from what the runs logged, so the model was not called again. The command is in [Running or inspecting it](#running-or-inspecting-it). The latest output is `results/2026-12-06-three-conditions.txt`: the same table, plus a turn-by-turn test (exact McNemar), the model's confidence when it was right and wrong, and what each ask came from.
+
+| Of the 72 turns | Fixed script | Model alone | TurnCheck |
+|---|---|---|---|
+| Questions recorded as answers (of 41) | 41 | 6 | 2 |
+| Questions met with silence (of 41) | 0 | 7 | 5 |
+| Thinking aloud recorded as an answer (of 9) | 9 | 0 | 0 |
+| Answers treated as questions (of 15) | 0 | 0 | 0 |
+| Answer-plus-check recorded as a plain answer (of 7) | 7 | 7 | 6 |
+| Turns asked about, one tap each | 0 | 0 | 26 |
+
+**What it shows:**
+- Reading the turn at all does most of the work: 41 questions recorded as answers with a fixed script, 6 with the model alone, 2 with TurnCheck.
+- The model can't tell when it is wrong. Its median confidence was 1.00 on its 51 right labels and 0.97 on its 14 wrong ones, which is why TurnCheck asks when its two readings disagree instead.
+- That helped only on the turns it was built with. On the 42 dev turns, 7 of its 9 asks were on turns the model alone got wrong; on the 30 stress turns, 0 of 17 were. Turn by turn, TurnCheck made 7 fewer errors without asking than the model alone (p = 0.016), all on dev turns; for questions recorded as answers the difference is 4 turns (p = 0.125), too few to be sure.
+- A reading takes a median of 0.23 s.
+
+The AI wrote every turn and decided what each one meant, so these are hard cases, not rates for real candidates. `compare --labels` can score the turns against a person's blind labels; none have been collected. Comparing TurnCheck with an "ask" button needs real people, so it is planned.
+
 ## AI assistance
 
-I used Claude Code in the terminal. Claude Fable 5.2 did the build and finishing work on 14 and 15 November; Claude Opus 5.5 did the October draft, a check of the public repository on 15 November, and the 25 November cleanup of the repository and the report.
+I used Claude Code in the terminal. Claude Fable 5.2 did the build and finishing work on 14 and 15 November; Claude Opus 5.5 did the October draft, a check of the public repository on 15 November, and the 25 November cleanup of the repository and the report. On 1 December, Opus 5.5 added the compare mode to the replay tool, ran it, and drafted the Assignment 3 video: script, slides, chart, voice and edit. On 6 December it extended the compare mode (the turn-by-turn test, confidence, ask sources and `--labels`) and remade the video: a live run of TurnCheck with the turns typed by a script, animations, music, and an AI voice chosen from nine by a naturalness score.
 
-- **What I decided:** the problem, from the interview above; the limits (a local model, no paid service or key, and an AI that never scores); a public repository from the first commit; that the report leads with weeks 1 to 4 of the lectures; and the design, which I approved before it was built, accepting its proposals of two readings, "ask when they disagree", a fixed sheet and the standard library only.
+- **What I decided:** the problem, from the interview above; the limits (a local model, no paid service or key, and an AI that never scores); a public repository from the first commit; that the report leads with weeks 1 to 4 of the lectures; and the design, which I approved before it was built, accepting its proposals of two readings, "ask when they disagree", a fixed sheet and the standard library only. For Assignment 3: to evaluate on the existing turns, and to use an AI voice with captions; I read the video's reflections and kept them as drafted.
 - **Where I reviewed and changed the AI's output:** I asked for the diagrams to be redone in draw.io, in my own black-and-white style with no crossing lines. On 25 November I judged this README too long and too AI-sounding and had it and the report rewritten in plain language, had the repository link added to the report's first page, and had the report checked against the marking rubric.
 - **My commits:** the first nine, and those from 25 November on.
-- **What the AI did:** almost all of the building and writing: the spike, controller, screen, replay tool and tests; every test turn; the interview questions and sheets; the diagrams and screenshots; this README; the report's text and figures; and commits 10 to 16.
+- **What the AI did:** almost all of the building and writing: the spike, controller, screen, replay tool and tests; every test turn; the interview questions and sheets; the diagrams and screenshots; this README; the report's text and figures; commits 10 to 16; and, for Assignment 3, the compare mode and the video.
 - **Reused:** Ollama and the Qwen2.5 7B model, used as they are. Nothing else is taken from elsewhere.
 - **How it was checked:** the AI ran every check recorded here, at my request: a test for every path, the replays in `results/`, a run from a fresh clone, and the report's claims against the lecture slides and papers. No test turn was written by a person.
 
